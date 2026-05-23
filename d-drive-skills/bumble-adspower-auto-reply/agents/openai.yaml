@@ -1,0 +1,3 @@
+name: openai
+prompt: |
+  Use the bumble-adspower-auto-reply skill to scan AdsPower Bumble/Tinder windows and handle actionable pending replies.
