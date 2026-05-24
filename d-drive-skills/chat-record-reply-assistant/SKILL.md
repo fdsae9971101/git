@@ -1,6 +1,6 @@
 ---
 name: chat-record-reply-assistant
-description: Manually organize pasted chat records, extract relationship context, read the latest message, and draft natural replies that fit the conversation, language, and optional persona. Use when the user pastes chat logs or asks for help replying without web automation.
+description: Manually organize pasted chat records, extract the other person's profile and relationship context, analyze the latest message, then draft several natural reply options in the language used by the latest chat context, with Chinese meaning. Use when the user pastes chat logs or asks for help replying without web automation.
 ---
 
 # Chat Record Reply Assistant
@@ -26,51 +26,74 @@ missing detail only if it changes the reply.
 ## Workflow
 
 1. Identify speakers, timestamps, and the latest actionable message.
-2. Summarize only the context needed to reply:
+2. Organize the other person's profile from the chat record:
+   - known basics
+   - location
+   - work/life clues
+   - preferences
+   - concerns
+   - relationship signals
+   - anything still uncertain
+3. Summarize only the context needed to reply:
    - people and known background
    - relationship stage
    - current emotional tone
    - recurring topics
    - last message meaning
-3. Decide what the next reply should do:
+4. Decide the reply language from the chat record:
+   - follow the language used in the latest actionable message and the most
+     recent few turns
+   - if the chat is mixed-language, prioritize the language the other person
+     used most recently
+   - do not default to Spanish, English, Chinese, or any persona language unless
+     that is what the latest chat context uses or the user explicitly asks
+5. Decide what the next reply should do:
    - answer directly
    - acknowledge emotion
    - keep the conversation warm
    - ask one natural follow-up question
    - slow down if the other person seems hesitant
-4. Draft replies in the chat's natural language unless the user asks otherwise.
-5. Include `中文意思:` after each drafted reply. If the drafted reply is already
-   in Chinese, do not repeat it; instead omit the Chinese meaning line.
-6. Provide 2-4 reply options when useful, labeled by intent.
+6. Draft replies in the decided chat language unless the user asks otherwise.
+7. Provide a short Chinese setup sentence before the options, explaining the
+   intended tone and why it fits the persona or chat context.
+8. Provide 2-4 reply options when useful, labeled by intent.
+9. For each option, include the chat-language reply first, then `中文意思:`
+   with a natural Chinese meaning. This is the preferred output format.
+10. Avoid long strategy sections unless the user explicitly asks for analysis.
 
 ## Output Shape
 
 For normal requests, keep the answer compact:
 
 ```text
-Context:
-- ...
+可以这样回，比较符合 <persona/contact> 这个人设，自然、稳一点:
 
-Latest message:
-- Meaning: ...
-- Tone: ...
-
-Suggested reply:
+<主推荐标签>:
+聊天语言回复:
 ...
+
 中文意思:
 ...
 
-Other options:
-1. Short: ...
-   中文意思: ...
-2. Warmer: ...
-   中文意思: ...
-3. Playful: ...
-   中文意思: ...
+再给你两个可选版本:
+
+更轻松一点:
+聊天语言回复:
+...
+
+中文意思:
+...
+
+更稳、更认真一点:
+聊天语言回复:
+...
+
+中文意思:
+...
 ```
 
 If the user only asks for a direct reply, skip the long summary and give the
-best reply first. If the reply is not Chinese, add `中文意思:` on the next line.
+best option first, still using chat-language reply plus `中文意思:`.
 
 ## Reply Style
 
@@ -79,12 +102,16 @@ best reply first. If the reply is not Chinese, add `中文意思:` on the next l
 - Avoid over-explaining, over-apologizing, or writing essay-like paragraphs.
 - Use at most one direct question unless the user asks for a more active reply.
 - Match the other person's language and level of warmth.
+- Keep Chinese explanation brief and conversational. Do not output long bullet
+  strategy sections by default.
+- The drafted reply itself should follow the language used in the latest chat
+  context unless the user asks for a specific language.
 - Preserve small human texture: light humor, casual transitions, and natural
   rhythm.
 - Do not invent facts from the persona or chat record. If a detail is unknown,
   keep the reply general.
 - If any prior context or tool output shows mojibake from a broken encoding
-  read, do not copy it. Use normal readable Chinese for the meaning text.
+  read, do not copy it. Use normal readable Chinese in the meaning text.
 
 ## Boundaries
 

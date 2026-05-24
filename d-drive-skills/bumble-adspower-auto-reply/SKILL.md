@@ -128,6 +128,8 @@ Use `D:\Codex\adspower_cdp.js` for normal Bumble scanning, opening, sending, and
 
 Through the script, read `.contact` rows and treat rows containing `Your move` or `现在轮到你了` as pending.
 
+If a scan returns zero pending conversations, immediately run one more scan on the same Bumble page before reporting that there are no actionable messages. Do not trust a single empty scan result when the page may still be updating.
+
 For each contact collect:
 - `index`
 - `name`
@@ -143,11 +145,15 @@ Do not assume two contacts are the same person just because they share the same 
 When displayed names repeat, use the full conversation history, the latest message content, and the current thread context together to decide whether it is the same person. Do not rely on the name alone or on a single left-list preview line.
 
 When using `D:\Codex\adspower_cdp.js`, prefer its Bumble guards:
-- Open with `bumble-open <page-ws-url> <contact-index>` and use the returned `rowName` plus `rowPreview` as the selected conversation identity.
+- Open with `bumble-open <page-ws-url> --name <rowName> --preview <rowPreview>` whenever a left-list preview is available. Use index only as an initial scan reference, because Bumble can reorder rows after another conversation is skipped or opened.
+- Use the returned `rowName` plus `rowPreview` as the selected conversation identity.
 - Send with both guards: `bumble-send <page-ws-url> --expect-name <rowName> --expect-preview <rowPreview> <reply>`.
 - If `bumble-open` or `bumble-send` reports a selected-contact or preview mismatch, stop for that contact and report the mismatch instead of sending.
+- If opening one contact fails because the selected conversation does not match, re-scan the page once, then retry that same contact by name and preview once. If it still does not match, skip only that contact and continue with other safe pending contacts instead of stopping the whole run.
 
 Do not run parallel click/open/send actions against the same Bumble page. Finish one conversation, verify the send result, then move to the next conversation. Parallel reads are fine, but page-mutating actions must be sequential.
+
+If the visible page still clearly shows `Your move` badges or obvious pending rows, do not report “no actionable messages” until you re-scan and reconcile that mismatch. Treat the currently visible page state as evidence that must be checked, not ignored.
 
 Only handle messages that arrived today. If a pending conversation shows that the user has not replied for more than one day, skip it immediately and do not draft or send anything. Treat explicit labels such as `yesterday`, older dates, or stale conversation sections as too old unless the latest incoming message is clearly from today.
 
@@ -210,6 +216,7 @@ If verification fails, do not blindly retry more than once. Re-open the conversa
 After a scan:
 - Always report the run result, even when no messages were sent and there are no actionable messages.
 - If there are no actionable messages, explicitly report that there are no actionable messages.
+- Before reporting that there are no actionable messages, confirm that an immediate re-scan also returns zero pending conversations.
 - Report sent messages, errors, uncertain cases, and any user action needed.
 - Mention skipped contacts only when relevant.
 - If a contact was skipped because a number was already shared, mention that reason only when it is useful for the user to know.
