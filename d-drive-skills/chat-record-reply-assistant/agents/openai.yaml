@@ -1,0 +1,6 @@
+interface:
+  display_name: "Chat Reply Assistant"
+  short_description: "Organizes chat logs and drafts natural manual replies."
+  default_prompt: "Use $chat-record-reply-assistant to summarize this chat and draft a natural reply."
+policy:
+  allow_implicit_invocation: true

@@ -7,6 +7,8 @@ runtime files used on this machine.
 
 - `d-drive-skills/bumble-adspower-auto-reply/` - the tracked source copy of the
   Bumble/Tinder AdsPower auto-reply skill.
+- `d-drive-skills/chat-record-reply-assistant/` - the tracked source copy of the
+  manual chat-log organization and reply drafting skill.
 - `docs/` - design notes and implementation plans, including the AdsPower MCP
   workflow draft.
 - `scripts/adspower_cdp.js` - the tracked source copy of the AdsPower CDP helper
