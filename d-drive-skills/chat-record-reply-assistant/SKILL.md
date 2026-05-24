@@ -39,8 +39,8 @@ missing detail only if it changes the reply.
    - ask one natural follow-up question
    - slow down if the other person seems hesitant
 4. Draft replies in the chat's natural language unless the user asks otherwise.
-5. Include the Chinese meaning after each drafted reply. If the drafted reply
-   is already in Chinese, do not repeat it.
+5. Include `中文意思:` after each drafted reply. If the drafted reply is already
+   in Chinese, do not repeat it; instead omit the Chinese meaning line.
 6. Provide 2-4 reply options when useful, labeled by intent.
 
 ## Output Shape
@@ -57,20 +57,20 @@ Latest message:
 
 Suggested reply:
 ...
-Chinese meaning:
+中文意思:
 ...
 
 Other options:
 1. Short: ...
-   Chinese meaning: ...
+   中文意思: ...
 2. Warmer: ...
-   Chinese meaning: ...
+   中文意思: ...
 3. Playful: ...
-   Chinese meaning: ...
+   中文意思: ...
 ```
 
 If the user only asks for a direct reply, skip the long summary and give the
-best reply first, followed by its Chinese meaning.
+best reply first. If the reply is not Chinese, add `中文意思:` on the next line.
 
 ## Reply Style
 
