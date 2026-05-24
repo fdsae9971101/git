@@ -83,6 +83,8 @@ best reply first. If the reply is not Chinese, add `中文意思:` on the next l
   rhythm.
 - Do not invent facts from the persona or chat record. If a detail is unknown,
   keep the reply general.
+- If any prior context or tool output shows mojibake from a broken encoding
+  read, do not copy it. Use normal readable Chinese for the meaning text.
 
 ## Boundaries
 
