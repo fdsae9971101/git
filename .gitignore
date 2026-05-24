@@ -1,6 +1,12 @@
 # Local/private skill configuration
 d-drive-skills/**/CONFIG.md
 
+# Local tool/runtime downloads
+downloads/
+tools/
+.local-mcp/
+node_modules/
+
 # Common secret and credential files
 .env
 .env.*
@@ -12,4 +18,3 @@ id_rsa
 id_ed25519
 *.token
 *.secret
-

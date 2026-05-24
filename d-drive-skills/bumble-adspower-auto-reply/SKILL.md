@@ -94,13 +94,19 @@ Skip list for `k1cig111`:
 
 ### 1. Discover Active AdsPower Browsers
 
-Use AdsPower Local API first:
+Use AdsPower MCP first. Check the MCP connection, then read currently opened
+browser profiles:
 
-```powershell
-Invoke-RestMethod -Uri 'http://127.0.0.1:50325/api/v1/browser/local-active' -Method Get
-```
+- `check_status`
+- `get_opened_browser`
 
-Map profiles by `user_id`. Debug ports may change; do not assume old ports are still valid.
+Map profiles by `user_id` from the MCP response. Use the returned `debug_port`
+and `ws.puppeteer` values. Debug ports may change; do not assume old ports are
+still valid.
+
+Do not call AdsPower Local API directly for profile discovery unless the user
+explicitly asks for API fallback. If the MCP connection fails, report the MCP
+failure and stop before scanning or sending.
 
 For each target profile, list DevTools pages:
 
