@@ -118,7 +118,15 @@ Choose the Bumble page whose URL contains `bumble.com/app` or `bumble.com/app/co
 
 ### 2. Scan Pending Conversations
 
-Use Chrome DevTools Protocol through the page WebSocket. Read `.contact` rows and treat rows containing `Your move` or `现在轮到你了` as pending.
+Use AdsPower MCP for AdsPower discovery and browser connection:
+
+- Check Local API availability with `check_status`.
+- Read currently opened profiles with `get_opened_browser`.
+- Use returned `debug_port` and `ws.puppeteer` values to locate Bumble pages.
+
+Use `D:\Codex\adspower_cdp.js` for normal Bumble scanning, opening, sending, and verification. Its Bumble-specific guards are the preferred path for automation stability.
+
+Through the script, read `.contact` rows and treat rows containing `Your move` or `现在轮到你了` as pending.
 
 For each contact collect:
 - `index`
@@ -138,6 +146,8 @@ When using `D:\Codex\adspower_cdp.js`, prefer its Bumble guards:
 - Open with `bumble-open <page-ws-url> <contact-index>` and use the returned `rowName` plus `rowPreview` as the selected conversation identity.
 - Send with both guards: `bumble-send <page-ws-url> --expect-name <rowName> --expect-preview <rowPreview> <reply>`.
 - If `bumble-open` or `bumble-send` reports a selected-contact or preview mismatch, stop for that contact and report the mismatch instead of sending.
+
+Do not run parallel click/open/send actions against the same Bumble page. Finish one conversation, verify the send result, then move to the next conversation. Parallel reads are fine, but page-mutating actions must be sequential.
 
 Only handle messages that arrived today. If a pending conversation shows that the user has not replied for more than one day, skip it immediately and do not draft or send anything. Treat explicit labels such as `yesterday`, older dates, or stale conversation sections as too old unless the latest incoming message is clearly from today.
 
@@ -178,7 +188,7 @@ Avoid:
 
 ### 5. Send and Verify
 
-Use browser-like input instead of only setting textarea values:
+Use `D:\Codex\adspower_cdp.js` for browser-like input instead of only setting textarea values:
 
 1. Click the contact row.
 2. Focus `textarea.textarea__input` or `textarea[placeholder="Start chatting..."]`.
@@ -190,6 +200,8 @@ Use browser-like input instead of only setting textarea values:
 8. Verify:
    - textarea is empty
    - the last outgoing message begins with the planned reply text
+
+Use MCP direct page actions only for manual diagnostics or when the user explicitly asks to test MCP behavior. Do not use MCP direct page actions for routine automated sending if the script path is available.
 
 If verification fails, do not blindly retry more than once. Re-open the conversation, inspect the last outgoing message and draft state, then decide whether it is already sent, still drafted, or failed.
 
