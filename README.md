@@ -9,6 +9,8 @@ runtime files used on this machine.
   Bumble/Tinder AdsPower auto-reply skill.
 - `docs/` - design notes and implementation plans, including the AdsPower MCP
   workflow draft.
+- `scripts/adspower_cdp.js` - the tracked source copy of the AdsPower CDP helper
+  script used for guarded browser automation.
 - `skills/.system/` - local copies of system skills used for reference.
 - `.local-mcp/` - local MCP package installs. This is machine-local and ignored.
 - `tools/` - local tool runtimes, such as the portable Node.js install. Ignored.
@@ -54,6 +56,15 @@ The preferred direction is:
 3. Keep page-mutating actions sequential for each Bumble page.
 4. Use direct MCP page actions only for diagnostics unless explicitly testing
    MCP behavior.
+
+The tracked source copy of that helper script is:
+
+```text
+scripts/adspower_cdp.js
+```
+
+When changing the runtime copy under `D:\Codex`, sync it back here before
+committing.
 
 ## Local Tooling
 
